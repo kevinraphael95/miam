@@ -17,13 +17,24 @@
     <div class="ligne"><input id="code" maxlength="5" placeholder="CODE" autocomplete="off" aria-label="Code de la salle"><button id="join">Rejoindre</button></div>
   </section>
   <p id="msg" aria-live="polite"></p>
-  <div id="room" class="ligne" hidden><strong id="code-salle" title="Code de la salle"></strong><button id="copy">Inviter</button><button id="habits">👕 Perso</button><select id="mode" aria-label="Mode" hidden><option value="chasse">1 contre tous</option><option value="course">Course aux pastilles</option></select><button id="start" hidden>Lancer</button></div>
-  <ul id="players"></ul>
+  <header id="room" hidden>
+    <span class="titre">Miam entre potes</span>
+    <div class="code-boite"><strong id="code-salle" title="Code de la salle"></strong><button id="copy">Copier</button></div>
+    <div class="ligne"><button class="clair" onclick="location.href=location.pathname">Quitter</button><button id="habits">👕 Perso</button></div>
+  </header>
   <section id="fin" class="panneau" hidden><p id="fin-texte"></p><button id="retour">Retour au menu</button></section>
   <div id="scene">
     <canvas id="game" width="1520" height="1040" hidden></canvas>
     <section id="vestiaire" class="panneau" aria-label="Choisis ton perso" hidden><p>Choisis ton perso</p><div id="heros"></div><button id="fermer">Fermer</button></section>
   </div>
+  <aside id="side">
+    <h2>Joueurs</h2>
+    <ul id="players"></ul>
+    <ul class="libres" aria-label="Places libres"><li>En attente d’un pote…</li><li>En attente d’un pote…</li><li>En attente d’un pote…</li></ul>
+    <label class="choix">Mode <select id="mode" hidden><option value="chasse">1 contre tous</option><option value="course">Course aux pastilles</option></select></label>
+    <button id="start" class="gros" hidden>Lancer la partie</button>
+    <p>Flèches ou ZQSD</p>
+  </aside>
   <div id="pad" hidden><button data-d="3">◀</button><button data-d="1">▲</button><button data-d="2">▼</button><button data-d="4">▶</button></div>
   <footer>Flèches ou ZQSD pour bouger.<br>Illustrations : <a href="https://openmoji.org">OpenMoji</a>, licence <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">CC BY-SA 4.0</a></footer>
 </main>
