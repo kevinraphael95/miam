@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Miam entre potes</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Miam entre potes</h1>
+  <section id="menu" class="panneau">
+    <label for="pseudo">Ton pseudo</label>
+    <input id="pseudo" maxlength="12" autocomplete="off">
+    <button id="create" class="gros">Créer une salle</button>
+    <p>ou rejoins un pote</p>
+    <div class="ligne"><input id="code" maxlength="5" placeholder="CODE" autocomplete="off" aria-label="Code de la salle"><button id="join">Rejoindre</button></div>
+  </section>
+  <p id="msg" aria-live="polite"></p>
+  <div id="room" class="ligne" hidden><strong id="code-salle" title="Code de la salle"></strong><button id="copy">Inviter</button><button id="habits">👕 Perso</button><select id="mode" aria-label="Mode" hidden><option value="chasse">1 contre tous</option><option value="course">Course aux pastilles</option></select><button id="start" hidden>Lancer</button></div>
+  <ul id="players"></ul>
+  <section id="fin" class="panneau" hidden><p id="fin-texte"></p><button id="retour">Retour au menu</button></section>
+  <div id="scene">
+    <canvas id="game" width="1520" height="1040" hidden></canvas>
+    <section id="vestiaire" class="panneau" aria-label="Choisis ton perso" hidden><p>Choisis ton perso</p><div id="heros"></div><button id="fermer">Fermer</button></section>
+  </div>
+  <div id="pad" hidden><button data-d="3">◀</button><button data-d="1">▲</button><button data-d="2">▼</button><button data-d="4">▶</button></div>
+  <footer>Flèches ou ZQSD pour bouger.<br>Illustrations : <a href="https://openmoji.org">OpenMoji</a>, licence <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">CC BY-SA 4.0</a></footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
