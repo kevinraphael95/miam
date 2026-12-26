@@ -56,6 +56,12 @@ li button{margin-left:auto;padding:0 .5rem}
 #side:has(#players li:nth-child(4)) .libres li:nth-child(3){display:none}
 #side p{font-size:.8rem}
 
+/* Paramètres, sous les joueurs */
+#reglages{display:flex;flex-direction:column;gap:.5rem;padding-top:.7rem;border-top:.1875rem dashed #6b5a99}
+
+/* Manette */
+.manette input:focus,.manette button:focus{outline:.3rem solid #4dc3ff;outline-offset:3px}
+
 /* En salon */
 .salon{padding:.8rem}
 .salon h1,.salon footer{display:none}
