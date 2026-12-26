@@ -3,18 +3,27 @@
 (()=>{
   const FLECHES=[null,'ArrowUp','ArrowDown','ArrowLeft','ArrowRight'];
   let dirAvant=0, avant={};
+  let actif=load('manette')!=='0'; // activée par défaut, choix mémorisé
   const touche=(type,code)=>(document.activeElement||document.body).dispatchEvent(new KeyboardEvent(type,{code,bubbles:true,cancelable:true}));
   const visible=id=>!$(id).hidden;
-
-  // cadre bien visible sur l'élément sélectionné tant qu'on joue à la manette
-  const style=document.createElement('style');
-  style.textContent='.manette input:focus,.manette button:focus{outline:.3rem solid #4dc3ff;outline-offset:3px}';
-  document.head.append(style);
   addEventListener('pointerdown',()=>document.body.classList.remove('manette'));
+
+  // bouton activer / désactiver (dans index.html, sous Paramètres)
+  const bouton=$('manette');
+  const afficher=()=>{bouton.textContent='🎮 Manette : '+(actif?'oui':'non');bouton.setAttribute('aria-pressed',actif)};
+  bouton.onclick=()=>{
+    actif=!actif;save('manette',actif?'1':'0');afficher();bouton.blur();
+    if(!actif){
+      if(dirAvant)touche('keyup',FLECHES[dirAvant]);
+      dirAvant=0;avant={};
+      document.body.classList.remove('manette');
+    }
+  };
+  afficher();
 
   function valider(){
     if(visible('fin'))return $('retour').click();
-    if(!visible('vestiaire')&&!visible('menu'))return touche('keydown','Space'); // bombe
+    if(!visible('vestiaire')&&!visible('menu'))return touche('keydown','Space');
     const el=document.activeElement;
     if(el.tagName==='BUTTON')el.click();
     else if(el.tagName==='INPUT')$(el.id==='code'?'join':'create').click();
@@ -23,6 +32,7 @@
 
   function lire(){
     requestAnimationFrame(lire);
+    if(!actif)return;
     const pads=[...(navigator.getGamepads?.()||[])].filter(Boolean);
     const appui=i=>pads.some(p=>p.buttons[i]?.pressed);
 
@@ -41,11 +51,11 @@
 
     // boutons : une seule action par appui
     const clic=i=>{const a=appui(i),neuf=a&&!avant[i];avant[i]=a;return neuf};
-    if(clic(0))valider();                                   // A : bombe / valider
+    if(clic(0))valider();                                   // A : valider
     if(clic(1)&&visible('vestiaire'))$('fermer').click();   // B : fermer le vestiaire
     if(clic(3)&&visible('room')&&visible('habits'))$('habits').click(); // Y : vestiaire
-    const mode=$('mode'); // absent du jeu de bombes
-    if(clic(2)&&host&&mode&&!mode.hidden)mode.selectedIndex=(mode.selectedIndex+1)%mode.options.length; // X : mode
+    const mode=$('mode');
+    if(clic(2)&&host&&!mode.hidden)mode.selectedIndex=(mode.selectedIndex+1)%mode.options.length; // X : mode
     if(clic(9)&&host&&visible('start'))$('start').click();  // Start : lancer la partie
   }
   lire();
