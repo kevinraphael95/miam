@@ -35,7 +35,7 @@ function create(){
         p=newPlayer(id,pseudo,c,libre());players.push(p);if(!S.play){const [x,y]=SPAWN[id];Object.assign(p,{x,y,tx:x,ty:y,alive:true,cur:0,ghost:false,lives:3,score:0,safe:0,wait:0,want:0})}c.send({t:'welcome',id});lobby();
       }else if(p&&d.t==='skin'){skin(p,d.hero);
       }else if(p&&d.t==='input'){
-        if(DIRS[d.dir]&&d.dir)p.want=d.dir;
+        if([1,2,3,4].includes(d.dir))p.want=d.dir;
         if(d.bomb)p.wantBomb=true;
       }
     });
@@ -44,7 +44,7 @@ function create(){
   peer.on('error',e=>msg('Erreur réseau : '+e.type+'. Recharge la page.'));
 }
 function skin(p,i){
-  if(S.play||!HEROS[i]||players.some(q=>q.hero===i))return;
+  if(S.play||!Number.isInteger(i)||!HEROS[i]||players.some(q=>q.hero===i))return;
   p.hero=i;lobby();
 }
 function newPlayer(id,n,conn,hero){return{id,hero,name:n,conn,wins:0,alive:false,x:0,y:0,tx:0,ty:0,dir:0,max:1,range:1}}
